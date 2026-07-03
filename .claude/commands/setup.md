@@ -8,6 +8,8 @@ There are three paths into setup. Step 0 picks the right one; all three converge
 
 ## Step 0: Welcome & Choose Path
 
+**Privacy hook first (all paths, including `--section`):** setup writes real personal data into files tracked by git, so before anything else run `git config core.hooksPath` (Bash). If it does not print `.githooks`, run `git config core.hooksPath .githooks` — a local, reversible setting — and add one line to your first message: "I've enabled the repo's privacy pre-commit hook so your filled-in profile files can't be committed by accident." If the git commands fail (not a git repo, no git), skip silently and do not block onboarding.
+
 If `$ARGUMENTS` contains `--section <name>`, skip directly to that section in Path C for an update-only flow. Do not run the path-selection prompt below.
 
 Otherwise, before greeting the user, scan the `documents/` folder. Use Glob with `documents/**/*` and count files per subfolder (`cv/`, `linkedin/`, `diplomas/`, `references/`, `applications/`).
@@ -369,6 +371,8 @@ Replace all placeholder tokens in the search queries file with the user's actual
 ---
 
 ## Step 4: Confirm & Next Steps
+
+Before presenting the summary, run `./verify.sh` (Bash, from the repo root) to smoke-test the SEEK endpoints — they are unofficial and this is the moment to catch drift, before the user's first `/scrape`. If it passes, add "✅ SEEK endpoints verified — `/scrape` is ready" to the summary below. If it fails (or the network is unavailable), say `/scrape` may not work yet and point at `tools/seek-search/README.md`, which documents exactly which constants to update.
 
 Present a summary:
 

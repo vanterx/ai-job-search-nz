@@ -19,6 +19,7 @@
 profile_files="
 CLAUDE.md
 cv/main_example.tex
+cover_letters/cover_example.tex
 .claude/skills/job-scraper/search-queries.md
 .claude/skills/job-application-assistant/01-candidate-profile.md
 .claude/skills/job-application-assistant/02-behavioral-profile.md

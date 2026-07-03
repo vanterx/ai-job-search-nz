@@ -6,7 +6,7 @@ LaTeX), see **[INSTALL.md](INSTALL.md)** — this guide assumes they're in place
 ## 1. Fork and clone
 
 ```bash
-gh repo fork <your-username>/ai-job-search-nz --clone
+gh repo fork vanterx/ai-job-search-nz --clone
 cd ai-job-search-nz
 
 # Enable the privacy hook — blocks committing profile files filled with your PII
