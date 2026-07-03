@@ -1,0 +1,62 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Example Cover Letter - [Your Name]
+%%
+%% PLACEHOLDER TEMPLATE - /apply uses this file as the structural reference when
+%% generating targeted letters (cover_<company>_<role>.tex). Keep the placeholders
+%% here; /apply never overwrites this file.
+%%
+%% Compile with: xelatex -interaction=nonstopmode cover_example.tex
+%% (cover.cls requires fontspec - pdflatex will NOT work)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[]{cover}
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+
+\rfoot{Page \thepage \hspace{0pt}}
+\thispagestyle{empty}
+\renewcommand{\headrulewidth}{0pt}
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%     TITLE NAME
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\namesection{}{\Huge{[Your Name]}}{  \href{mailto:your.email@example.com}{your.email@example.com} | [+XX XXX XXX XXXX] |  \urlstyle{same}\href{https://linkedin.com/in/your-profile}{LinkedIn}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%     MAIN COVER LETTER CONTENT
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\currentdate{\today}
+\lettercontent{Dear [Named Person / Company hiring team],}
+
+\lettercontent{[Opening paragraph: name the role and company, and connect them to your background. 2-3 sentences.]}
+
+\lettercontent{[Body paragraph: your most relevant experience, leading into the bullets below.]}
+
+% Bullet lists live OUTSIDE \lettercontent{} - its trailing \\ errors on
+% \end{itemize} - and are wrapped in Raleway-Medium to match the body font.
+% See 06-cover-letter-templates.md "Known template pitfall".
+{\raggedright\fontspec[Path = OpenFonts/fonts/raleway/]{Raleway-Medium}\fontsize{11pt}{13pt}\selectfont
+\begin{itemize}
+    \item [Concrete achievement or skill 1 - specific, with numbers where possible]
+    \item [Concrete achievement or skill 2]
+    \item [Concrete achievement or skill 3]
+\end{itemize}\par}
+\vspace{6pt}
+
+\lettercontent{[Connection to company: why this role, why this company specifically.]}
+
+\lettercontent{[Personal fit paragraph: behavioural strengths and what you bring to the team. 2-3 sentences. Body text across all paragraphs: 250-300 words maximum - the letter must stay on one page.]}
+
+\lettercontent{I look forward to hearing from you.}
+
+\begin{flushright}
+\closing{Kind regards,\\}
+
+\signature{[Your Name]}
+\end{flushright}
+\end{document}

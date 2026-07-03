@@ -6,17 +6,17 @@ SETUP.md, per-tool READMEs, an honest REVIEW_NOTES.md) — nothing in the core w
 outright broken. The items below are the concrete traps and rough edges that would stall,
 confuse, or endanger a first-time user, in priority order.
 
-| # | Priority | Issue | Where |
-|---|----------|-------|-------|
-| 1 | Critical | Quick-start fork command is malformed | `README.md:63`, `SETUP.md:9` |
-| 2 | Critical | Privacy pre-commit hook is opt-in → PII leak risk | `.githooks/pre-commit`, `SETUP.md:13` |
-| 3 | Critical | SEEK NZ endpoints never verified live | `REVIEW_NOTES.md:107-111`, `verify.sh` |
-| 4 | Moderate | Two divergent copies of `cover.cls` | `cover_letters/` |
-| 5 | Moderate | `/apply` references a cover-letter template that doesn't ship | `.claude/commands/apply.md:74` |
-| 6 | Moderate | `/upskill` listed as a command but has no command file | `README.md:134`, `.claude/commands/` |
-| 7 | Minor | LaTeX engine requirements only surfaced in INSTALL.md | `README.md` |
-| 8 | Minor | `openpyxl` contradicts the zero-dependency framing | `SETUP.md:78` |
-| 9 | Minor | README doesn't say LaTeX is only needed at `/apply` time | `README.md` |
+| # | Priority | Issue | Where | Status |
+|---|----------|-------|-------|--------|
+| 1 | Critical | Quick-start fork command is malformed | `README.md:63`, `SETUP.md:9` | ✅ Fixed |
+| 2 | Critical | Privacy pre-commit hook is opt-in → PII leak risk | `.githooks/pre-commit`, `SETUP.md:13` | ✅ Fixed — `/setup` now enables the hook itself; the untracking redesign is intentionally deferred |
+| 3 | Critical | SEEK NZ endpoints never verified live | `REVIEW_NOTES.md:107-111`, `verify.sh` | ✅ Fixed — `./verify.sh` is Quick Start step 2 and runs at the end of `/setup` |
+| 4 | Moderate | Two divergent copies of `cover.cls` | `cover_letters/` | ✅ Fixed — unused `OpenFonts/cover.cls` removed |
+| 5 | Moderate | `/apply` references a cover-letter template that doesn't ship | `.claude/commands/apply.md:74` | ✅ Fixed — `cover_letters/cover_example.tex` now ships |
+| 6 | Moderate | `/upskill` listed as a command but has no command file | `README.md:134`, `.claude/commands/` | ✅ Fixed — `.claude/commands/upskill.md` added |
+| 7 | Minor | LaTeX engine requirements only surfaced in INSTALL.md | `README.md` | ✅ Fixed |
+| 8 | Minor | `openpyxl` contradicts the zero-dependency framing | `SETUP.md:78` | ✅ Fixed |
+| 9 | Minor | README doesn't say LaTeX is only needed at `/apply` time | `README.md` | ✅ Fixed |
 
 ---
 

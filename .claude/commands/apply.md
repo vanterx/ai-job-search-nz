@@ -70,8 +70,8 @@ Read only the reference files you do not yet have:
 - `.claude/skills/job-application-assistant/06-cover-letter-templates.md`
 
 Also read the most recent existing CV and cover letter files for concrete structural reference (one of each is enough):
-- Read any existing `cv/main_*.tex` file as a LaTeX template reference
-- Read any existing `cover_letters/cover_*.tex` or `cover_letters/Cover_*.tex` file as a template reference
+- Read the most recent `cv/main_*.tex` file as a LaTeX template reference (`cv/main_example.tex` always exists)
+- Read the most recent `cover_letters/cover_*.tex` file as a template reference (`cover_letters/cover_example.tex` always exists; prefer a previously generated letter if one is present)
 
 ### CV (`cv/main_<company>.tex`)
 - Always in **English**

@@ -60,22 +60,31 @@ suffixes instead of `Pty Ltd`), and NZD examples.
 
 ```bash
 # 1. Fork & clone (see INSTALL.md for prerequisites)
-gh repo fork <your-username>/ai-job-search-nz --clone
+gh repo fork vanterx/ai-job-search-nz --clone
 cd ai-job-search-nz
+# no gh? Fork on GitHub, then: git clone https://github.com/<your-username>/ai-job-search-nz.git
 
-# 2. Start Claude Code and build your profile
+# 2. Smoke-test the SEEK endpoints (they're unofficial — takes ~5 seconds)
+./verify.sh
+
+# 3. Start Claude Code and build your profile
 claude
 /setup
 
-# 3. Search SEEK NZ for matching roles
+# 4. Search SEEK NZ for matching roles
 /scrape
 
-# 4. Apply to one — paste a SEEK URL directly (full description is auto-fetched)
+# 5. Apply to one — paste a SEEK URL directly (full description is auto-fetched)
 /apply https://www.seek.co.nz/job/12345678
 ```
 
+If `./verify.sh` fails, SEEK has changed its endpoint shape —
+[`tools/seek-search/README.md`](tools/seek-search/README.md) documents exactly which
+constants to update.
+
 See **[INSTALL.md](INSTALL.md)** for everything to install (Claude Code, Python, LaTeX) —
-including a **no-sudo LaTeX setup** that works on locked-down machines.
+including a **no-sudo LaTeX setup** that works on locked-down machines. LaTeX is only
+needed once you reach `/apply`; `/setup`, `/scrape`, and `/upskill` run without it.
 
 ## The `seek-search` tool (works standalone too)
 
@@ -147,6 +156,10 @@ A **drafter–reviewer** workflow with mandatory PDF verification:
 
 All claims are checked against your real profile — the system never fabricates skills or experience.
 
+> ⚠️ **Compile engines:** the CV needs **lualatex** and the cover letter needs **xelatex**.
+> Plain `pdflatex` fails on both (fontawesome5 font-expansion errors on the CV, `fontspec`
+> on the cover letter) — see [INSTALL.md](INSTALL.md#3-latex-needed-only-when-you-run-apply).
+
 ## Privacy ⚠️
 
 Several files are **tracked by git** but get filled with your personal data by `/setup`
@@ -176,6 +189,8 @@ the hook covers. See [INSTALL.md → Keeping your data private](INSTALL.md#keepi
 - **LaTeX templates:** the CV uses [moderncv](https://ctan.org/pkg/moderncv); the cover
   letter uses a custom `cover.cls` with Lato/Raleway fonts. Swap in your own.
 - **Salary benchmarking:** optional — supply `salary_data.json` (see `tools/README_SALARY_TOOL.md`).
+  Its Excel converter is the repo's one optional pip dependency (`pip install openpyxl`);
+  everything else is Python stdlib only.
 
 ## Credits
 
